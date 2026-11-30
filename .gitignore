@@ -6,6 +6,17 @@ venv/
 node_modules/
 .env
 .env.local
+.env.*
+!**/.env.example
+!**/.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+credentials.json
+service-account*.json
 data/raw/jrc/*
 data/interim/*
 data_demo/
