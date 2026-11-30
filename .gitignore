@@ -31,3 +31,4 @@ outputs/figures/*
 !outputs/figures/*.html
 !outputs/figures/*.gif
 poster/deck_assets/
+docs/_report_figures/
