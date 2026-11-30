@@ -1,0 +1,19 @@
+# "Golden numbers" from the Lake 2026 poster. `lakewatch verify-golden` compares your results with these.
+# They apply to the real Bengaluru data (JRC v1.4 yearly maps + the ATREE-CSEI lake outlines), not to the demo data.
+expected:
+  tiles_downloaded: 38
+  pixel_year_rows: 136800000
+  lake_outlines: 181
+  lakes_with_usable_data: 173
+  lakes_trend_tested: 115
+  significant_decline: 25
+  significant_increase: 22
+  no_clear_trend: 68
+  persistent_loss_lakes: 13
+  window_net_change_ha: [108, 10, -116]     # tolerance applies
+  perm_water_km2_early: 5.7                 # 1988-97 mean, region-wide
+  perm_water_km2_late: 4.1                  # 2012-21 mean, region-wide
+tolerance:
+  counts_abs: 2                              # allowed difference for lake counts
+  net_ha_abs: 6
+  km2_abs: 0.15

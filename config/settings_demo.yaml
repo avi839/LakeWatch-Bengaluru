@@ -1,0 +1,30 @@
+# Demo settings: synthetic data, runs in about a minute, needs no downloads. Used by:  lakewatch demo
+project:
+  name: lakewatch-demo
+paths:
+  raw_jrc: data_demo/raw/jrc
+  raw_lakes: data_demo/raw/lakes
+  external: data_demo/external
+  interim: data_demo/interim
+  processed: data_demo/processed
+  figures: data_demo/figures
+  logs: data_demo/logs
+study_area:
+  name: Demo city
+  bbox: [77.32, 13.02, 77.52, 13.22]
+  city_centre: [77.42, 13.12]
+jrc:
+  tile_code: demo
+  years: [1984, 2021]
+analysis:
+  min_lake_pixels: 15
+  windows:
+    - [1988, 1997, 2012, 2021]
+    - [1988, 2000, 2010, 2021]
+    - [1992, 2001, 2015, 2021]
+  bootstrap: { enabled: true, n: 200, seed: 42 }
+spark:
+  driver_memory: 2g
+  shuffle_partitions: 8
+validation:
+  sample_size: 12

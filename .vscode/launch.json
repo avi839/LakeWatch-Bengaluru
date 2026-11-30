@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "lakewatch doctor", "type": "debugpy", "request": "launch", "module": "lakewatch", "args": ["doctor"], "console": "integratedTerminal", "justMyCode": false },
+    { "name": "lakewatch prepare", "type": "debugpy", "request": "launch", "module": "lakewatch", "args": ["prepare"], "console": "integratedTerminal", "justMyCode": false },
+    { "name": "lakewatch aggregate (Spark)", "type": "debugpy", "request": "launch", "module": "lakewatch", "args": ["aggregate"], "console": "integratedTerminal", "justMyCode": false },
+    { "name": "lakewatch trends", "type": "debugpy", "request": "launch", "module": "lakewatch", "args": ["trends"], "console": "integratedTerminal", "justMyCode": false },
+    { "name": "lakewatch figures", "type": "debugpy", "request": "launch", "module": "lakewatch", "args": ["figures"], "console": "integratedTerminal", "justMyCode": false },
+    { "name": "lakewatch demo (no downloads)", "type": "debugpy", "request": "launch", "module": "lakewatch", "args": ["demo"], "console": "integratedTerminal", "justMyCode": false },
+    { "name": "lakewatch serve (API)", "type": "debugpy", "request": "launch", "module": "lakewatch", "args": ["serve"], "console": "integratedTerminal", "justMyCode": false }
+  ]
+}

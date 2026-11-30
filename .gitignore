@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+node_modules/
+.env
+.env.local
+data/raw/jrc/*
+data/interim/*
+data_demo/
+logs/*
+.pytest_cache/
+.vscode/.ropeproject
+!**/.gitkeep
+
+# Render's API image copies the products below, so they are tracked in git.
+outputs/figures/*
+!outputs/figures/*.png
+!outputs/figures/*.html
+!outputs/figures/*.gif

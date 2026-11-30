@@ -1,0 +1,271 @@
+{
+  "dataset": "JRC Global Surface Water, yearly classification",
+  "files": {
+    "yearlyClassification1984-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1984/yearlyClassification1984-0000240000-0001000000.tif",
+      "bytes": 10648878,
+      "sha256": "b78c7e963e081304183d0d06daf4a653127205ef8dc2a63483ffd404bd2be7de",
+      "year": 1984,
+      "recorded_utc": "2026-11-16T10:47:58+00:00"
+    },
+    "yearlyClassification1985-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1985/yearlyClassification1985-0000240000-0001000000.tif",
+      "bytes": 10648878,
+      "sha256": "b78c7e963e081304183d0d06daf4a653127205ef8dc2a63483ffd404bd2be7de",
+      "year": 1985,
+      "recorded_utc": "2026-11-16T10:50:04+00:00"
+    },
+    "yearlyClassification1986-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1986/yearlyClassification1986-0000240000-0001000000.tif",
+      "bytes": 10648878,
+      "sha256": "b78c7e963e081304183d0d06daf4a653127205ef8dc2a63483ffd404bd2be7de",
+      "year": 1986,
+      "recorded_utc": "2026-11-16T10:50:40+00:00"
+    },
+    "yearlyClassification1987-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1987/yearlyClassification1987-0000240000-0001000000.tif",
+      "bytes": 10810525,
+      "sha256": "e84a137566ba0a76896ca352408d93416c07da0f91db1a3c4fb28dc6500afd02",
+      "year": 1987,
+      "recorded_utc": "2026-11-16T10:51:00+00:00"
+    },
+    "yearlyClassification1988-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1988/yearlyClassification1988-0000240000-0001000000.tif",
+      "bytes": 13518981,
+      "sha256": "f343bf8cb833c2fd170d692cf056e08a5aca38b99f860f4eba34b294e6a7eea1",
+      "year": 1988,
+      "recorded_utc": "2026-11-16T10:51:45+00:00"
+    },
+    "yearlyClassification1989-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1989/yearlyClassification1989-0000240000-0001000000.tif",
+      "bytes": 15669427,
+      "sha256": "ed8a0f8080ea7ac3edf0b4be76e2491ff7bdac327e3ae02dc9490d3e5e19341e",
+      "year": 1989,
+      "recorded_utc": "2026-11-16T10:52:40+00:00"
+    },
+    "yearlyClassification1990-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1990/yearlyClassification1990-0000240000-0001000000.tif",
+      "bytes": 16918651,
+      "sha256": "f47987c9e7817db839d315d97cf368f265f7c4947b53207a522089391591dfb7",
+      "year": 1990,
+      "recorded_utc": "2026-11-16T10:53:32+00:00"
+    },
+    "yearlyClassification1991-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1991/yearlyClassification1991-0000240000-0001000000.tif",
+      "bytes": 17349640,
+      "sha256": "835e6dcc83bc30b3a67c79180efd967747afb5da052d0126342b44829f29a962",
+      "year": 1991,
+      "recorded_utc": "2026-11-16T10:54:05+00:00"
+    },
+    "yearlyClassification1992-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1992/yearlyClassification1992-0000240000-0001000000.tif",
+      "bytes": 17765355,
+      "sha256": "c82b1db4e6745d99a9537e7b74a3fb59be47ad47ca14be75147b05623aee8398",
+      "year": 1992,
+      "recorded_utc": "2026-11-16T10:54:54+00:00"
+    },
+    "yearlyClassification1993-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1993/yearlyClassification1993-0000240000-0001000000.tif",
+      "bytes": 17549837,
+      "sha256": "d1b91c02635619b106e3f4d1286c6d4a20490ec7e032cdec34f4b61a32a74f74",
+      "year": 1993,
+      "recorded_utc": "2026-11-16T10:55:08+00:00"
+    },
+    "yearlyClassification1994-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1994/yearlyClassification1994-0000240000-0001000000.tif",
+      "bytes": 17212418,
+      "sha256": "15052a8cac61ff0fb6064f156b934195af6a9950a2002e8e18b0fc16f6a15d6b",
+      "year": 1994,
+      "recorded_utc": "2026-11-16T10:55:30+00:00"
+    },
+    "yearlyClassification1995-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1995/yearlyClassification1995-0000240000-0001000000.tif",
+      "bytes": 17207747,
+      "sha256": "87586ae59dfac590ec92dec045e942175614818932acd609fe89b907c71fa5fc",
+      "year": 1995,
+      "recorded_utc": "2026-11-16T10:56:02+00:00"
+    },
+    "yearlyClassification1996-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1996/yearlyClassification1996-0000240000-0001000000.tif",
+      "bytes": 17606614,
+      "sha256": "25f079a54299d95bedf37b5b8fbe21256813b0bd9508c2860f2609586dfa0c14",
+      "year": 1996,
+      "recorded_utc": "2026-11-16T10:56:12+00:00"
+    },
+    "yearlyClassification1997-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1997/yearlyClassification1997-0000240000-0001000000.tif",
+      "bytes": 16779657,
+      "sha256": "e1f824280b05e78282656865f80323581a7cf33d3f08a3f402787c70905a78c0",
+      "year": 1997,
+      "recorded_utc": "2026-11-16T10:56:50+00:00"
+    },
+    "yearlyClassification1998-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1998/yearlyClassification1998-0000240000-0001000000.tif",
+      "bytes": 15357280,
+      "sha256": "dd8cc658f70a537c4edb1377d5e16c2d230bb98d40a4e2550a12be6579beee9f",
+      "year": 1998,
+      "recorded_utc": "2026-11-16T10:57:18+00:00"
+    },
+    "yearlyClassification1999-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification1999/yearlyClassification1999-0000240000-0001000000.tif",
+      "bytes": 18216648,
+      "sha256": "83d3b018b55e557cd459d857aadd838b2d555794dea778a83b7ef43e51e55f21",
+      "year": 1999,
+      "recorded_utc": "2026-11-16T10:58:04+00:00"
+    },
+    "yearlyClassification2000-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2000/yearlyClassification2000-0000240000-0001000000.tif",
+      "bytes": 18038758,
+      "sha256": "76a4ebdc5ca312d9b78f0abdcbed12e79bf2053cb777531cca376ba70c758573",
+      "year": 2000,
+      "recorded_utc": "2026-11-16T10:58:35+00:00"
+    },
+    "yearlyClassification2001-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2001/yearlyClassification2001-0000240000-0001000000.tif",
+      "bytes": 17918331,
+      "sha256": "9f9ace335c1d83d2856fa1685cc169147663058dd7ced62db145fd7a477f4c8a",
+      "year": 2001,
+      "recorded_utc": "2026-11-16T10:59:14+00:00"
+    },
+    "yearlyClassification2002-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2002/yearlyClassification2002-0000240000-0001000000.tif",
+      "bytes": 18006246,
+      "sha256": "03521e6b9caf27a387f6cd948b0e87d4cfecd2c45c143e23652d8da22ca43a64",
+      "year": 2002,
+      "recorded_utc": "2026-11-16T10:59:48+00:00"
+    },
+    "yearlyClassification2003-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2003/yearlyClassification2003-0000240000-0001000000.tif",
+      "bytes": 18140407,
+      "sha256": "baf5aff4f987dc5001aa19de8c94a37e73c83fdb53cfde7e1ec3a16da05edca8",
+      "year": 2003,
+      "recorded_utc": "2026-11-16T11:00:35+00:00"
+    },
+    "yearlyClassification2004-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2004/yearlyClassification2004-0000240000-0001000000.tif",
+      "bytes": 17917610,
+      "sha256": "d2807444ae29687aacf2791c0419e321829396ac0fa4f8a9a1be2c6f6f107c13",
+      "year": 2004,
+      "recorded_utc": "2026-11-16T11:01:18+00:00"
+    },
+    "yearlyClassification2005-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2005/yearlyClassification2005-0000240000-0001000000.tif",
+      "bytes": 18013091,
+      "sha256": "125272f48a926a960e0c276747d8724209b3fa952e714a3b259fcf87ee82c6d4",
+      "year": 2005,
+      "recorded_utc": "2026-11-16T11:02:01+00:00"
+    },
+    "yearlyClassification2006-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2006/yearlyClassification2006-0000240000-0001000000.tif",
+      "bytes": 18007103,
+      "sha256": "996aec3c911e47bf9e90e2992363f0d3f36233baae963929bd8d3d6c2e9b4254",
+      "year": 2006,
+      "recorded_utc": "2026-11-16T14:42:44+00:00"
+    },
+    "yearlyClassification2007-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2007/yearlyClassification2007-0000240000-0001000000.tif",
+      "bytes": 17992970,
+      "sha256": "2875a636db5c0474094bd8fe1c5761ef8b118888f25172538696211f01724e82",
+      "year": 2007,
+      "recorded_utc": "2026-11-16T14:43:09+00:00"
+    },
+    "yearlyClassification2008-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2008/yearlyClassification2008-0000240000-0001000000.tif",
+      "bytes": 18149422,
+      "sha256": "871182b26c4239e0a817ada74b88a07d182ee40a28ea8422239b1b3a650960bb",
+      "year": 2008,
+      "recorded_utc": "2026-11-16T14:43:46+00:00"
+    },
+    "yearlyClassification2009-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2009/yearlyClassification2009-0000240000-0001000000.tif",
+      "bytes": 18103368,
+      "sha256": "7522b66e3b801845904fecd1dfe278a57f51d5f604ca8fb2be69a7f7333130de",
+      "year": 2009,
+      "recorded_utc": "2026-11-16T14:43:54+00:00"
+    },
+    "yearlyClassification2010-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2010/yearlyClassification2010-0000240000-0001000000.tif",
+      "bytes": 17912395,
+      "sha256": "53786ba6e5512ef6f0d942d94404e58887d0aa2ecccb2026a972aa70a5561814",
+      "year": 2010,
+      "recorded_utc": "2026-11-16T14:44:49+00:00"
+    },
+    "yearlyClassification2011-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2011/yearlyClassification2011-0000240000-0001000000.tif",
+      "bytes": 18029402,
+      "sha256": "a1cd36abc3546c04967fc1c7beb902ab31e0f5ad8c215f64af25d1ee6fc5f496",
+      "year": 2011,
+      "recorded_utc": "2026-11-16T14:45:00+00:00"
+    },
+    "yearlyClassification2012-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2012/yearlyClassification2012-0000240000-0001000000.tif",
+      "bytes": 18097294,
+      "sha256": "a31af14f27f4828af561bad186ad58009e626583f675400fdd20f43c089aacad",
+      "year": 2012,
+      "recorded_utc": "2026-11-16T14:45:59+00:00"
+    },
+    "yearlyClassification2013-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2013/yearlyClassification2013-0000240000-0001000000.tif",
+      "bytes": 17849102,
+      "sha256": "bb450a76e090e160e56a1bbac308a3c01f7181f4f95123348f25aa887fa40442",
+      "year": 2013,
+      "recorded_utc": "2026-11-16T14:46:12+00:00"
+    },
+    "yearlyClassification2014-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2014/yearlyClassification2014-0000240000-0001000000.tif",
+      "bytes": 18035834,
+      "sha256": "f2edf0f4a3ad06bcd9c95867b8a8122e1ddf7c87ae44de9d33e4453d73295520",
+      "year": 2014,
+      "recorded_utc": "2026-11-16T14:46:22+00:00"
+    },
+    "yearlyClassification2015-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2015/yearlyClassification2015-0000240000-0001000000.tif",
+      "bytes": 18361936,
+      "sha256": "c3e4ce59d900cedf766df7eda0fdb00b5482aa8d8648988f51273747be3bc0f6",
+      "year": 2015,
+      "recorded_utc": "2026-11-16T14:46:39+00:00"
+    },
+    "yearlyClassification2016-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2016/yearlyClassification2016-0000240000-0001000000.tif",
+      "bytes": 18289276,
+      "sha256": "24ffa5e886d07d50ed4120284b546fe4dfcb2f469d67e34d7d303eda2782da22",
+      "year": 2016,
+      "recorded_utc": "2026-11-16T14:46:55+00:00"
+    },
+    "yearlyClassification2017-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2017/yearlyClassification2017-0000240000-0001000000.tif",
+      "bytes": 18410781,
+      "sha256": "92771c87dfe2cf783c7da0b754f3b2fc9e2229de3041b4e780827cd5f39af77f",
+      "year": 2017,
+      "recorded_utc": "2026-11-16T14:47:11+00:00"
+    },
+    "yearlyClassification2018-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2018/yearlyClassification2018-0000240000-0001000000.tif",
+      "bytes": 18345206,
+      "sha256": "695f1b585710dac4f7e39025f1aa515d7228eeb717eec4b66d59ea72db2fe814",
+      "year": 2018,
+      "recorded_utc": "2026-11-16T14:47:35+00:00"
+    },
+    "yearlyClassification2019-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2019/yearlyClassification2019-0000240000-0001000000.tif",
+      "bytes": 18701966,
+      "sha256": "5c5f67e386b08576b44ddd2518d9f954f493634e4d046f8ec663f7402efb4ace",
+      "year": 2019,
+      "recorded_utc": "2026-11-16T14:47:56+00:00"
+    },
+    "yearlyClassification2020-0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2020/yearlyClassification2020-0000240000-0001000000.tif",
+      "bytes": 20224934,
+      "sha256": "cdeefa740f76982329c674dd739393a7086451b7a91a692afb190bf6698c23f9",
+      "year": 2020,
+      "recorded_utc": "2026-11-16T14:48:08+00:00"
+    },
+    "yearlyClassification2021_0000240000-0001000000.tif": {
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles/yearlyClassification2021/yearlyClassification2021_0000240000-0001000000.tif",
+      "bytes": 19844832,
+      "sha256": "5b8a27d0765b65ef27eee2a798f67e11074cd88b97505707b592c54f2e570306",
+      "year": 2021,
+      "recorded_utc": "2026-11-16T14:48:44+00:00"
+    }
+  }
+}

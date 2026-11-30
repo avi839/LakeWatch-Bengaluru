@@ -1,0 +1,37 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Dashboard -> New -> Blueprint -> pick this repository -> Apply.
+services:
+  # FastAPI backend (slim image: data products only, no PySpark).
+  - type: web
+    name: lakewatch-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # Read-only, GET-only API: any origin may read it. Set this to your
+      # frontend URL (e.g. https://lakewatch-frontend.onrender.com) to restrict.
+      - key: LAKEWATCH_CORS_ORIGINS
+        value: "*"
+
+  # Vue + Vite frontend, pre-rendered to static files.
+  - type: web
+    name: lakewatch-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Baked into the bundle at build time from the API service's public URL.
+      - key: VITE_API_URL
+        fromService:
+          name: lakewatch-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NODE_VERSION
+        value: "22"

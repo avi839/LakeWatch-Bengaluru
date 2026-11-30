@@ -1,0 +1,289 @@
+[
+  {
+    "id": "scale",
+    "title": "Scale of the analysis",
+    "text": "136,800,000 pixel-year records (38 yearly maps x 3,600,000 pixels each) were scanned and aggregated with PySpark.",
+    "figures": [],
+    "data": {
+      "rows": 136800000,
+      "maps": 38,
+      "pixels_per_map": 3600000
+    }
+  },
+  {
+    "id": "coverage",
+    "title": "Satellite coverage",
+    "text": "The analysis covers 1988-2021 (34 years). Maps for 1984-1987 are empty over the study area and are excluded.",
+    "figures": [
+      "15_data_quality.png"
+    ],
+    "data": {
+      "years": [
+        1988,
+        2021
+      ],
+      "empty_years": [
+        1984,
+        1985,
+        1986,
+        1987
+      ]
+    }
+  },
+  {
+    "id": "funnel",
+    "title": "From outlines to tested lakes",
+    "text": "181 lake outlines, 173 with usable satellite data, 115 trend-tested (at least 20 usable years that reached 5% water cover); 8 lakes never held detectable water.",
+    "figures": [
+      "15_data_quality.png"
+    ],
+    "data": {
+      "lake_outlines": 181,
+      "lakes_with_usable_data": 173,
+      "lakes_trend_tested": 115,
+      "lakes_never_held_water": 8
+    }
+  },
+  {
+    "id": "split",
+    "title": "Winners and losers",
+    "text": "25 of 115 lakes show a significant long-term decline in water cover, 22 a significant increase and 68 no clear trend (Theil-Sen slope, Mann-Kendall p < 0.05). After false-discovery control: 18 decline and 16 increase. With 115 tests, about 5.8 significant trends could arise by chance.",
+    "figures": [
+      "01_lake_barcode.png",
+      "02_slope_chart.png",
+      "P1_winners_and_losers.png"
+    ],
+    "data": {
+      "significant_decline": 25,
+      "significant_increase": 22,
+      "no_clear_trend": 68,
+      "significant_decline_fdr": 18,
+      "significant_increase_fdr": 16
+    }
+  },
+  {
+    "id": "persistent",
+    "title": "Lakes that lose water however you slice it",
+    "text": "13 lakes lost more than 20 percentage points of water cover in all 3 early-versus-late comparison windows: Rampura (64 ha), Doddanekundi (41 ha), Dodda Bommasandra (38 ha), Doddagubbi (28 ha), Abbigere (13 ha), Chikkabegur (10 ha), Muppatu Kavalu Hosa (5 ha), Panattur (5 ha)...",
+    "figures": [
+      "02_slope_chart.png",
+      "12_lorenz_loss.png"
+    ],
+    "data": {
+      "lake_ids": [
+        46,
+        72,
+        13,
+        176,
+        120,
+        66,
+        155,
+        102,
+        158,
+        160,
+        57,
+        4,
+        98
+      ]
+    }
+  },
+  {
+    "id": "steepest",
+    "title": "Steepest trends (lakes of 10 ha or more)",
+    "text": "Steepest decliners: Doddanekundi (41 ha, -1.69 pts/yr), Doddagubbi (28 ha, -1.05 pts/yr), Rampura (64 ha, -1.03 pts/yr). Steepest gainers: Ulsoor (40 ha, +1.74 pts/yr), Lalbagh (14 ha, +1.14 pts/yr), Madivala (90 ha, +0.96 pts/yr). Causes are not tested.",
+    "figures": [
+      "P1_winners_and_losers.png",
+      "03_ranked_trends_ci.png"
+    ],
+    "data": {
+      "decliners": [
+        72,
+        176,
+        46
+      ],
+      "gainers": [
+        109,
+        94,
+        95
+      ]
+    }
+  },
+  {
+    "id": "area",
+    "title": "Largest water-area changes (first window)",
+    "text": "Biggest losses in hectares: Doddanekundi (-16.1 ha), Rampura (-14.0 ha), Dodda Bommasandra (-11.3 ha). Biggest gains: Yelahanka (+29.6 ha), Ulsoor (+24.4 ha), Madivala (+21.6 ha).",
+    "figures": [
+      "08_loss_ledger.png"
+    ],
+    "data": {}
+  },
+  {
+    "id": "examples",
+    "title": "The lakes shown on the poster",
+    "text": "Rampura (64 ha): 32% to 10% water cover, -1.03 pts/yr; Doddanekundi (41 ha): 63% to 24% water cover, -1.69 pts/yr; Doddagubbi (28 ha): 54% to 23% water cover, -1.05 pts/yr; Madivala (90 ha): 41% to 65% water cover, +0.96 pts/yr; Ulsoor (40 ha): 5% to 66% water cover, +1.74 pts/yr; Lalbagh (14 ha): 27% to 56% water cover, +1.14 pts/yr.",
+    "figures": [
+      "P3_before_after_poster_lakes.png",
+      "P2_year_by_year.png",
+      "06_before_after_panels.png"
+    ],
+    "data": {
+      "lakes": [
+        {
+          "lake_id": 46,
+          "name": "Rampura Kere",
+          "area_ha": 64.2,
+          "early_pct": 32,
+          "late_pct": 10,
+          "slope_pp_yr": -1.03
+        },
+        {
+          "lake_id": 72,
+          "name": "Doddanekundi kere",
+          "area_ha": 40.8,
+          "early_pct": 63,
+          "late_pct": 24,
+          "slope_pp_yr": -1.69
+        },
+        {
+          "lake_id": 176,
+          "name": "Doddagubbi kere",
+          "area_ha": 27.8,
+          "early_pct": 54,
+          "late_pct": 23,
+          "slope_pp_yr": -1.05
+        },
+        {
+          "lake_id": 95,
+          "name": "Madivala Kere",
+          "area_ha": 89.7,
+          "early_pct": 41,
+          "late_pct": 65,
+          "slope_pp_yr": 0.96
+        },
+        {
+          "lake_id": 109,
+          "name": "Ulsoor Lake",
+          "area_ha": 40.1,
+          "early_pct": 5,
+          "late_pct": 66,
+          "slope_pp_yr": 1.74
+        },
+        {
+          "lake_id": 94,
+          "name": "Lalbagh kere",
+          "area_ha": 14.3,
+          "early_pct": 27,
+          "late_pct": 56,
+          "slope_pp_yr": 1.14
+        }
+      ]
+    }
+  },
+  {
+    "id": "region",
+    "title": "Region-wide surface water",
+    "text": "Permanent water in the study window averaged 5.74 km2 in 1988-1997 and 4.14 km2 in 2012-2021 (-28%); permanent plus seasonal water 37.94 to 31.36 km2 (-17%).",
+    "figures": [
+      "17_region_water.png"
+    ],
+    "data": {
+      "perm_early": 5.74,
+      "perm_late": 4.14,
+      "total_early": 37.94,
+      "total_late": 31.36
+    }
+  },
+  {
+    "id": "flip",
+    "title": "The net change depends on the comparison period",
+    "text": "Net change in water-covered area inside the outlines for the 3 windows (1988-1997 vs 2012-2021; 1988-2000 vs 2010-2021; 1992-2001 vs 2015-2021): +108 ha, +10 ha, -116 ha. The sign flips with the window chosen because rainfall swings dominate totals, so lake-level trends are more reliable than one total.",
+    "figures": [
+      "16_sensitivity_matrix.png",
+      "09_rainfall_vs_water.png"
+    ],
+    "data": {
+      "net_change_ha": [
+        108.1,
+        10.2,
+        -116.4
+      ]
+    }
+  },
+  {
+    "id": "rain",
+    "title": "Dry and wet years",
+    "text": "Region-wide permanent water swings between 1.5 km2 (lowest, 1991) and 8.4 km2 (highest, 2001); single years can mislead, so trends use every year.",
+    "figures": [
+      "17_region_water.png",
+      "09_rainfall_vs_water.png"
+    ],
+    "data": {
+      "low_year": 1991,
+      "high_year": 2001
+    }
+  },
+  {
+    "id": "adjusted",
+    "title": "Do the declines survive removing the climate signal?",
+    "text": "20 of 25 significant decliners remain significant declines after removing the climate signal (source: regional proxy (mean of the other lakes)).",
+    "figures": [
+      "09_rainfall_vs_water.png"
+    ],
+    "data": {
+      "kept": 20,
+      "of": 25
+    }
+  },
+  {
+    "id": "steps",
+    "title": "Step changes",
+    "text": "62 lakes show a significant step change (Pettitt test). Most common years: 2007 (8 lakes), 1998 (6 lakes), 2000 (6 lakes). Steps within one year of a Landsat sensor event: Landsat 7 scan-line failure 2003: 9, Landsat 5 imaging ends 2011: 10, Landsat 8 launch 2013: 6, Landsat 9 2021: 0. Steps bunched at a sensor event deserve scrutiny against imagery.",
+    "figures": [
+      "10_changepoints.png"
+    ],
+    "data": {
+      "near_sensor_event": {
+        "2003": 9,
+        "2011": 10,
+        "2013": 6,
+        "2021": 0
+      }
+    }
+  },
+  {
+    "id": "concentration",
+    "title": "Is the loss concentrated?",
+    "text": "The top 10% of lakes (11 lakes) account for 74% of all lost water area.",
+    "figures": [
+      "12_lorenz_loss.png"
+    ],
+    "data": {}
+  },
+  {
+    "id": "ledger_valley",
+    "title": "Loss ledger by valley",
+    "text": "Largest net loss by valley: K (-22.6 ha over 29 lakes; 9 significant decliners).",
+    "figures": [
+      "08_loss_ledger.png"
+    ],
+    "data": {}
+  },
+  {
+    "id": "ledger_custodian",
+    "title": "Loss ledger by custodian",
+    "text": "Largest net loss by custodian: EN (-1.1 ha over 1 lakes; 0 significant decliners).",
+    "figures": [
+      "08_loss_ledger.png"
+    ],
+    "data": {}
+  },
+  {
+    "id": "robustness",
+    "title": "Robustness to analysis choices",
+    "text": "Across 8 analysis variants the number of significant decliners ranges from 15 to 26, significant gainers from 9 to 24, persistent-loss lakes from 2 to 14.",
+    "figures": [
+      "16_sensitivity_matrix.png"
+    ],
+    "data": {}
+  }
+]

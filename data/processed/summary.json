@@ -1,0 +1,39 @@
+{
+  "lake_outlines": 181,
+  "lakes_with_usable_data": 173,
+  "lakes_never_held_water": 8,
+  "lakes_trend_tested": 115,
+  "significant_decline": 25,
+  "significant_increase": 22,
+  "no_clear_trend": 68,
+  "significant_decline_fdr": 18,
+  "significant_increase_fdr": 16,
+  "expected_false_positives_at_alpha": 5.8,
+  "persistent_loss_lakes": 13,
+  "window_labels": [
+    "1988-1997 vs 2012-2021",
+    "1988-2000 vs 2010-2021",
+    "1992-2001 vs 2015-2021"
+  ],
+  "window_net_change_ha": [
+    108.1,
+    10.2,
+    -116.4
+  ],
+  "window_lost_gt_threshold": [
+    16,
+    16,
+    29
+  ],
+  "perm_water_km2_early": 5.74,
+  "perm_water_km2_late": 4.14,
+  "tot_water_km2_early": 37.94,
+  "tot_water_km2_late": 31.36,
+  "study_years": [
+    1988,
+    2021
+  ],
+  "n_study_years": 34,
+  "rain_adjust_source": "regional proxy (mean of the other lakes)",
+  "pixel_year_rows": 136800000
+}

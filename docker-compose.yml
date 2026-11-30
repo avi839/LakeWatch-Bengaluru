@@ -1,0 +1,9 @@
+services:
+  lakewatch:
+    build: .
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+    command: ["python", "-m", "lakewatch", "serve", "--host", "0.0.0.0"]

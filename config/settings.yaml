@@ -1,0 +1,89 @@
+# LakeWatch Bengaluru - main settings. Paths are relative to the project folder (the folder that contains "config").
+project:
+  name: lakewatch-bengaluru
+
+paths:
+  raw_jrc: data/raw/jrc            # JRC yearly water maps (downloaded by: lakewatch download)
+  raw_lakes: data/raw/lakes        # put the ATREE-CSEI lake outlines here (.kml / .kmz / .geojson / .shp / .gpkg)
+  external: data/external          # optional extra inputs such as rainfall.csv
+  interim: data/interim            # L1 / L2 data (pixel-year table, lake raster, class arrays)
+  processed: data/processed        # L3 / L4 data products used by the API and figures
+  figures: outputs/figures
+  logs: logs
+
+study_area:
+  name: Bengaluru
+  bbox: [77.35, 12.75, 77.85, 13.20]     # west, south, east, north (degrees). One 10 x 10 degree JRC tile is enough.
+  city_centre: [77.5946, 12.9716]        # lon, lat (used for distance-from-centre)
+
+grid:
+  pixel_size_deg: 0.00025                # JRC grid: 40,000 pixels per 10 degrees (about 30 m)
+
+jrc:
+  base_url: https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GSWE/YearlyClassification/LATEST/tiles
+  tile_code: auto                        # auto = computed from bbox. Bengaluru = 0000240000-0001000000
+  years: [1984, 2021]
+  separators: ["-", "_"]                 # file names use "-" for 1984-2020 and "_" for 2021
+  timeout_s: 120
+  retries: 3
+
+lakes:
+  file: auto                             # auto = first lake file found in paths.raw_lakes
+  name_field: Name
+  valley_field: Valley
+  custodian_field: Custodian
+  ward_field: Ward_Name
+  ward_no_field: Ward_Numbe
+  source_area_field: Aream3
+
+l2:
+  scope: all                             # all = every pixel (136.8 M rows for 38 years, the "big data" table); lakes_only = faster
+
+analysis:
+  study_years: auto                      # auto = every year whose map has data (1988-2021 for Bengaluru); or [1988, 2021]
+  min_valid_pct_city: 1.0                # a year is "good" if more than this % of the window is classified
+  pixel_area_m2: 755.0                   # area of one 30 m pixel at about 13 N
+  min_lake_pixels: 15                    # ignore lake-years where the outline has fewer pixels
+  max_missing_fraction: 0.2              # skip a lake-year if more than 20% of its water-capable pixels have no observation
+  min_usable_years: 20
+  min_peak_water_share: 0.05             # lakes that never exceeded 5% water cover are not trend-tested
+  alpha: 0.05
+  headline_min_area_ha: 10               # headline charts only use lakes of at least this size
+  loss_threshold_points: 20
+  windows:                               # [early_start, early_end, late_start, late_end]
+    - [1988, 1997, 2012, 2021]
+    - [1988, 2000, 2010, 2021]
+    - [1992, 2001, 2015, 2021]
+  engine: spark                          # spark | pandas (per-lake statistics)
+  bootstrap:
+    enabled: true
+    n: 500
+    seed: 42
+
+spark:
+  master: "local[*]"
+  driver_memory: 4g
+  shuffle_partitions: 32
+  ui_enabled: false
+
+rainfall:
+  file: data/external/rainfall.csv       # optional: columns year,rain_mm  (see data/external/rainfall_TEMPLATE.csv)
+  year_column: year
+  value_column: rain_mm
+
+validation:
+  sample_size: 40
+  seed: 7
+
+figures:
+  timelapse_gif: false                   # set true (or use --timelapse) to build GIF time-lapses
+  featured_lakes: auto                   # auto = top decliners and gainers, or a list of names, e.g. ["Rampura Kere", "Ulsoor Lake"]
+
+monitor:
+  stac_url: https://earth-search.aws.element84.com/v1
+  collection: sentinel-2-l2a
+  assets: { green: green, swir: swir16, scl: scl }
+  max_cloud_percent: 40
+  days_back: 60
+  mndwi_threshold: 0.0
+  min_valid_fraction: 0.8
