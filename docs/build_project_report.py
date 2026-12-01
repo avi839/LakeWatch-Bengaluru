@@ -32,8 +32,9 @@ TMP = DOCS / "_report_figures"
 TMP.mkdir(exist_ok=True)
 
 BLACK = RGBColor(0, 0, 0)
-NAME = "<Your Name>"
-REGNO = "<Register Number>"
+NAME = "Shanmukha"
+REGNO = "CU23BCA0054A"
+PLACE = "Chanakya University, Bangalore"
 TITLE = "Vanishing Waters: A Big-Data Satellite Observatory of 34 Years of Urban Lake Change in Bengaluru"
 GUIDE = "Dr. Bhanu K.N."
 
@@ -108,14 +109,23 @@ def chapter(doc, number, name):
 
 
 def figure(doc, src: Path, number: str, caption: str, width=5.9):
-    grey = TMP / f"{number.replace('.', '_')}_{src.stem}.png"
-    im = Image.open(src).convert("L")
-    im.save(grey, optimize=True)
+    """Insert the pipeline's own chart, unmodified."""
+    img = src
+    if src.suffix.lower() == ".png" and src.stat().st_size > 500_000:
+        small = TMP / f"{number.replace('.', '_')}_{src.stem}.jpg"
+        Image.open(src).convert("RGB").save(small, quality=92, optimize=True, progressive=True)
+        img = small
+    elif src.suffix.lower() != ".jpg":
+        im = Image.open(src)
+        if im.width > 1800:
+            small = TMP / f"{number.replace('.', '_')}_{src.name}"
+            im.convert("RGB").resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS).save(small, optimize=True)
+            img = small
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_before = Pt(8)
     p.paragraph_format.space_after = Pt(2)
-    p.add_run().add_picture(str(grey), width=Inches(width))
+    p.add_run().add_picture(str(img), width=Inches(width))
     cap = doc.add_paragraph()
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
     cap.paragraph_format.space_after = Pt(10)
@@ -229,7 +239,10 @@ def build():
     add_page_numbers(sec)
 
     # ---- cover
-    centre(doc, "CHANAKYA UNIVERSITY", 16, bold=True, space_after=2)
+    logo = doc.add_paragraph()
+    logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    logo.paragraph_format.space_after = Pt(6)
+    logo.add_run().add_picture(str(DOCS / "report_figures" / "chanakya_logo.png"), width=Inches(2.5))
     centre(doc, "Devanahalli, Bangalore – 562129", 12, space_after=10)
     centre(doc, "SCHOOL OF ENGINEERING", 15, bold=True, space_after=18)
     centre(doc, "A PROJECT REPORT ON", 13, bold=True, space_after=10)
@@ -254,9 +267,9 @@ def build():
     doc.add_paragraph()
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(30)
-    set_font(p.add_run("Date: ______________________"), 12)
+    set_font(p.add_run("Date: 01 December 2026"), 12)
     p = doc.add_paragraph()
-    set_font(p.add_run("Place: ______________________"), 12)
+    set_font(p.add_run("Place: " + PLACE), 12)
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(24)
     set_font(p.add_run("Student Name: " + NAME), 12)
@@ -479,145 +492,169 @@ def build():
 
     # ---- chapter 4
     chapter(doc, 4, "Insights and Analysis")
-    heading(doc, "4.1 Overview of the Measured Record", 14)
-    body(doc, "The pipeline processed 38 yearly maps into 136.8 million pixel-year records and produced "
-              "usable series for 173 of the 181 outlines. Eight outlines never held enough water to be "
-              "measured; 115 lakes met the testing rules of at least 20 usable years and at least five per "
-              "cent peak water cover. The headline counts are summarised in Table 4.1.")
-    table(doc, "4.1", "Headline results",
-          ["Measure", "Value"],
-          [["Lake outlines in the master list", summary["lake_outlines"]],
-           ["Lakes with usable observations", summary["lakes_with_usable_data"]],
-           ["Lakes that never held enough water", summary["lakes_never_held_water"]],
-           ["Lakes tested for trend", summary["lakes_trend_tested"]],
-           ["Significant decline (p < 0.05)", summary["significant_decline"]],
-           ["Significant increase (p < 0.05)", summary["significant_increase"]],
-           ["No clear trend", summary["no_clear_trend"]],
-           ["Decline after false-discovery control", summary["significant_decline_fdr"]],
-           ["Increase after false-discovery control", summary["significant_increase_fdr"]],
-           ["Significant results expected by chance", summary["expected_false_positives_at_alpha"]],
-           ["Persistent-loss lakes (all three windows)", summary["persistent_loss_lakes"]],
-           ["Pixel-year records processed", f"{summary['pixel_year_rows']:,}"],
-           ["Study period", f"{summary['study_years'][0]}–{summary['study_years'][1]} ({summary['n_study_years']} years)"]],
-          widths=[4.0, 1.6], size=10)
-    heading(doc, "4.1.1 A Single Snapshot Can Support Opposite Conclusions", 14)
-    body(doc, "The most important result is not a count but a warning. Inside the same lake outlines, the "
-              "net change in water area is positive in one comparison window and negative in another: "
-              "+108 hectares when 1988–1997 is compared with 2012–2021, +10 hectares for 1988–2000 against "
-              "2010–2021, and −116 hectares for 1992–2001 against 2015–2021. The sign is decided by the "
-              "baseline, not by the city. Any claim of the form “Bengaluru lost X hectares” is therefore a "
-              "statement about the chosen decades as much as about the lakes.")
-    figure(doc, FIG / "17_region_water.png", "4.1", "Surface water in the study window, 1988–2021, with the "
-                                                    "early and late comparison windows shaded.", width=5.8)
-    body(doc, "Permanent water, which is less sensitive to the monsoon than seasonal water, falls from a "
-              "mean of about 5.7 km² in 1988–1997 to about 4.1 km² in 2012–2021, a decline of roughly 28 per "
-              "cent. Total water falls from 37.9 km² to 31.4 km² over the same comparison. The permanent "
-              "series is the more defensible city-level statement because it is less affected by the "
-              "rainfall of a particular year, and it is the number used in the abstract.")
-    heading(doc, "4.1.2 Winners and Losers", 14)
-    body(doc, "Not every lake is losing. Of the 115 tested lakes, 25 show a significant decline, 22 a "
-              "significant increase and 68 no clear trend. After false-discovery control the counts are 18 "
-              "declines and 16 increases, which is still far above the 5.8 significant results that chance "
-              "would produce. The distribution is therefore not noise: a real group of lakes is losing water, "
-              "a smaller but real group is recovering, and the majority is stable or too noisy to call.")
-    figure(doc, FIG / "P1_winners_and_losers.png", "4.2", "Distribution of lake trends with confidence "
-                                                           "intervals; decliners outnumber gainers.", width=5.6)
-    top_dec = trends[trends.slope_pp_yr.notna()].nsmallest(7, "slope_pp_yr")
-    top_inc = trends[trends.slope_pp_yr.notna()].nlargest(7, "slope_pp_yr")
-    rows = []
-    for r in pd.concat([top_dec, top_inc]).itertuples():
-        rows.append([r.name, f"{r.area_ha:.1f}", f"{r.slope_pp_yr:+.2f}", f"{r.slope_lo:+.2f}",
-                     f"{r.slope_hi:+.2f}", f"{r.p_mk:.3f}" if pd.notna(r.p_mk) else "–",
-                     f"{r.change_ha:+.1f}" if pd.notna(r.change_ha) else "–"])
-    table(doc, "4.2", "Strongest declining and increasing lakes (points of water cover per year)",
-          ["Lake", "Area (ha)", "Slope", "CI low", "CI high", "p (MK)", "Change (ha)"],
-          rows, widths=[1.7, 0.8, 0.7, 0.7, 0.8, 0.7, 0.9], size=9)
-    body(doc, "The pattern is consistent with the case studies: Doddanekundi and Rampura sit at the bottom "
-              "of the ranking, while Ulsoor, Lalbagh and Madivala recover. A recovery is as informative as a "
-              "loss, because it demonstrates that the measurement is capable of detecting improvement and "
-              "that the trajectory of a lake is not fixed.")
-    figure(doc, FIG / "P2_year_by_year.png", "4.3", "Yearly water cover for six lakes, showing gradual "
-                                                      "decline, collapse and recovery.", width=5.9)
-    heading(doc, "4.1.3 Persistent Loss", 14)
-    body(doc, "Thirteen lakes lose more than 20 percentage points of water cover in every one of the three "
-              "comparison windows. This is the most conservative list the project produces, because a lake "
-              "must decline under every slicing of the record to appear on it. These are the lakes where a "
-              "boundary, a buffer or a restoration intervention would be most defensible.")
-    persistent = trends[(trends.persistent_loss == True)].sort_values("change_ha")
-    table(doc, "4.3", "Lakes with persistent loss across all three windows",
+    heading(doc, "4.1 How to Read This Chapter", 14)
+    body(doc, "The findings below are the project's own insights, produced by the pipeline in "
+              "data/processed/insights.json and drawn from the figures that the pipeline writes to "
+              "outputs/figures. They are reproduced here in the project's own words, with the original "
+              "charts inserted unchanged, followed by screenshots of the deployed dashboard. Every number "
+              "is computed from the data by the pipeline; causes are not tested, because the project maps "
+              "where water is lost, not why.")
+    heading(doc, "4.2 Scale of the Analysis", 14)
+    body(doc, "136,800,000 pixel-year records (38 yearly maps × 3,600,000 pixels each) were scanned and "
+              "aggregated with PySpark.")
+    body(doc, "The analysis covers 1988–2021 (34 years). Maps for 1984–1987 are empty over the study area "
+              "and are excluded.")
+    body(doc, "181 lake outlines, 173 with usable satellite data, 115 trend-tested (at least 20 usable years "
+              "that reached 5% water cover); 8 lakes never held detectable water.")
+    figure(doc, FIG / "15_data_quality.png", "4.1", "Data quality: usable observations per year for the "
+                                                    "whole lake set.", width=5.7)
+    figure(doc, FIG / "04_lake_atlas.png", "4.2", "The lake atlas: every outline used in the analysis, "
+                                                  "coloured by its measured trend.", width=5.9)
+    heading(doc, "4.3 Winners and Losers", 14)
+    body(doc, "25 of 115 lakes show a significant long-term decline in water cover, 22 a significant increase "
+              "and 68 no clear trend (Theil–Sen slope, Mann–Kendall p < 0.05). After false-discovery control: "
+              "18 decline and 16 increase. With 115 tests, about 5.8 significant trends could arise by chance.")
+    figure(doc, FIG / "01_lake_barcode.png", "4.3", "Lake barcode: one row per lake, one column per year, "
+                                                    "showing when each lake held water.", width=5.9)
+    figure(doc, FIG / "P1_winners_and_losers.png", "4.4", "Winners and losers: the distribution of lake "
+                                                          "trends with confidence intervals.", width=5.8)
+    heading(doc, "4.4 Steepest Trends", 14)
+    body(doc, "Steepest decliners (lakes of 10 ha or more): Doddanekundi (41 ha, −1.69 pts/yr), Doddagubbi "
+              "(28 ha, −1.05 pts/yr), Rampura (64 ha, −1.03 pts/yr). Steepest gainers: Ulsoor (40 ha, "
+              "+1.74 pts/yr), Lalbagh (14 ha, +1.14 pts/yr), Madivala (90 ha, +0.96 pts/yr). Causes are not "
+              "tested.")
+    figure(doc, FIG / "03_ranked_trends_ci.png", "4.5", "Ranked lake trends with bootstrap confidence "
+                                                        "intervals.", width=5.9)
+    heading(doc, "4.5 Largest Water-Area Changes", 14)
+    body(doc, "Biggest losses in hectares (first window): Doddanekundi (−16.1 ha), Rampura (−14.0 ha), "
+              "Dodda Bommasandra (−11.3 ha). Biggest gains: Yelahanka (+29.6 ha), Ulsoor (+24.4 ha), "
+              "Madivala (+21.6 ha).")
+    figure(doc, FIG / "08_loss_ledger.png", "4.6", "Loss ledger: hectares gained and lost inside the lake "
+                                                   "outlines, by valley.", width=5.9)
+    heading(doc, "4.6 Lakes That Lose Water However You Slice It", 14)
+    body(doc, "13 lakes lost more than 20 percentage points of water cover in all 3 early-versus-late "
+              "comparison windows: Rampura (64 ha), Doddanekundi (41 ha), Dodda Bommasandra (38 ha), "
+              "Doddagubbi (28 ha), Abbigere (13 ha), Chikkabegur (10 ha), Muppatu Kavalu Hosa (5 ha), "
+              "Panattur (5 ha), and four more lakes listed in Table 4.1.")
+    figure(doc, FIG / "02_slope_chart.png", "4.7", "Slope chart of water share from the early window to the "
+                                                   "late window for every tested lake.", width=5.9)
+    persistent = trends[trends.persistent_loss == True].sort_values("change_ha")
+    table(doc, "4.1", "The 13 lakes that lose more than 20 points of water cover in every window",
           ["Lake", "Area (ha)", "Slope (pp/yr)", "Change (ha)", "Change point"],
-          [[r.name, f"{r.area_ha:.1f}", f"{r.slope_pp_yr:+.2f}",
+          [[r.name, f"{r.area_ha:.0f}", f"{r.slope_pp_yr:+.2f}",
             f"{r.change_ha:+.1f}" if pd.notna(r.change_ha) else "–",
             int(r.cp_year) if pd.notna(r.cp_year) else "–"] for r in persistent.itertuples()],
-          widths=[2.0, 0.8, 1.0, 1.0, 1.0], size=9)
-    figure(doc, FIG / "06_before_after_panels.png", "4.4", "Before-and-after water extent for representative "
-                                                          "lakes, early window against late window.", width=6.1)
-    heading(doc, "4.1.4 Step Changes", 14)
-    body(doc, "Gradual decline is only half of the story. The change-point analysis locates 62 significant "
-              "steps. Several fall in the middle of the record rather than at its ends, which matters for "
-              "interpretation: a lake that lost most of its water in one year is a different management "
-              "problem from a lake that has been eroding slowly. Steps that cluster around a Landsat sensor "
-              "change or a major engineering intervention deserve a check against imagery before they are "
-              "read as environmental change.")
-    figure(doc, FIG / "10_changepoints.png", "4.5", "Distribution of detected change points by year, with "
-                                                     "sensor-change years marked.", width=5.8)
-    heading(doc, "4.1.5 Loss Is Concentrated", 14)
-    body(doc, "Loss is not spread evenly across the lake network. In this run, the top ten per cent of lakes "
-              "account for about 74 per cent of the lost water area. A small number of large, rapidly "
-              "draining lakes therefore explain most of the city-level figure, which is again an argument for "
-              "reporting the lake distribution rather than only the total.")
-    figure(doc, FIG / "12_lorenz_loss.png", "4.6", "Lorenz curve of water-area loss: a small share of lakes "
-                                                    "accounts for most of the lost area.", width=4.8)
-    heading(doc, "4.1.6 Drivers and Their Evidence", 14)
-    body(doc, "The published literature attributes lake loss in Bengaluru to three dominant pressures: "
-              "encroachment on lake beds and storm-water drains (reported for 98 per cent of a sample of 105 "
-              "lakes), sewage inflow (reported for about 90 per cent), and the loss of catchment and "
-              "connecting channels (82 per cent). These are survey results from published studies; they are "
-              "not measures of this dataset, and no individual lake's change is attributed to them here. "
-              "What this project adds is the measurement of where and when water changed, which those studies "
-              "take as given.")
-    figure(doc, FIG / "13_driver_associations.png", "4.7", "Associations between candidate drivers and "
-                                                           "observed water change; associations are not causes.", width=5.4)
-    heading(doc, "4.1.7 Robustness and Sensitivity", 14)
-    body(doc, "The conclusions are re-estimated under eight alternative specifications, including changes to "
-              "the minimum lake size, the usable-year rule, the missing-data threshold and the window "
-              "definition. The counts move, but the sign of the headline result does not: declines remain "
-              "more numerous than increases in every variant, and the persistent-loss list remains a small, "
-              "stable set. This is the result that gives the analysis its confidence.")
-    rows = []
-    for r in sensitivity.itertuples():
-        rows.append([r.variant.replace("_", " "), r.lakes_tested, r.sig_decline, r.sig_increase,
-                     r.persistent_loss, f"{r.net_change_ha_window1:+.1f}"])
-    table(doc, "4.4", "Sensitivity of headline counts to the analysis variant",
+          widths=[2.2, 0.8, 1.0, 1.0, 1.0], size=9)
+    heading(doc, "4.7 The Six Lakes Shown on the Poster", 14)
+    body(doc, "Rampura (64 ha): 32% to 10% water cover, −1.03 pts/yr; Doddanekundi (41 ha): 63% to 24% water "
+              "cover, −1.69 pts/yr; Doddagubbi (28 ha): 54% to 23% water cover, −1.05 pts/yr; Madivala "
+              "(90 ha): 41% to 65% water cover, +0.96 pts/yr; Ulsoor (40 ha): 5% to 66% water cover, "
+              "+1.74 pts/yr; Lalbagh (14 ha): 27% to 56% water cover, +1.14 pts/yr.")
+    figure(doc, FIG / "06_before_after_panels.png", "4.8", "Before and after: water extent in the early and "
+                                                          "late windows for six lakes.", width=6.1)
+    figure(doc, FIG / "P2_year_by_year.png", "4.9", "Year by year: water cover for six lakes, with the "
+                                                    "fitted trend.", width=5.9)
+    heading(doc, "4.8 The Region-Wide Record", 14)
+    body(doc, "Permanent water in the study window averaged 5.74 km² in 1988–1997 and 4.14 km² in 2012–2021 "
+              "(−28%); permanent plus seasonal water 37.94 to 31.36 km² (−17%).")
+    body(doc, "Region-wide permanent water swings between 1.5 km² (lowest, 1991) and 8.4 km² (highest, "
+              "2001); single years can mislead, so trends use every year.")
+    figure(doc, FIG / "17_region_water.png", "4.10", "Region-wide surface water, 1988–2021.", width=5.9)
+    figure(doc, FIG / "09_rainfall_vs_water.png", "4.11", "Rainfall against water: the monsoon signal in the "
+                                                          "city-wide record.", width=5.9)
+    heading(doc, "4.9 The Net Change Depends on the Comparison Period", 14)
+    body(doc, "Net change in water-covered area inside the outlines for the 3 windows (1988–1997 vs "
+              "2012–2021; 1988–2000 vs 2010–2021; 1992–2001 vs 2015–2021): +108 ha, +10 ha, −116 ha. The sign "
+              "flips with the window chosen because rainfall swings dominate totals, so lake-level trends are "
+              "more reliable than one total.")
+    figure(doc, FIG / "16_sensitivity_matrix.png", "4.12", "Sensitivity matrix: headline counts under eight "
+                                                           "analysis variants and three windows.", width=5.9)
+    heading(doc, "4.10 Do the Declines Survive Removing the Climate Signal?", 14)
+    body(doc, "20 of 25 significant decliners remain significant declines after removing the climate signal "
+              "(source: regional proxy, the mean of the other lakes).")
+    figure(doc, FIG / "11_uncertainty_ribbons.png", "4.13", "Uncertainty ribbons around the estimated "
+                                                            "regional trend.", width=5.9)
+    heading(doc, "4.11 Step Changes", 14)
+    body(doc, "62 lakes show a significant step change (Pettitt test). Most common years: 2007 (8 lakes), "
+              "1998 (6 lakes), 2000 (6 lakes). Steps within one year of a Landsat sensor event: Landsat 7 "
+              "scan-line failure 2003: 9 lakes; Landsat 5 imaging ends 2011: 10 lakes; Landsat 8 launch "
+              "2013: 6 lakes; Landsat 9 2021: 0 lakes. Steps bunched at a sensor event deserve scrutiny "
+              "against imagery.")
+    figure(doc, FIG / "10_changepoints.png", "4.14", "Detected change points by year.", width=5.9)
+    heading(doc, "4.12 Is the Loss Concentrated?", 14)
+    body(doc, "The top 10% of lakes (11 lakes) account for 74% of all lost water area.")
+    figure(doc, FIG / "12_lorenz_loss.png", "4.15", "Lorenz curve of lost water area across lakes.", width=4.9)
+    heading(doc, "4.13 The Loss Ledger", 14)
+    body(doc, "Largest net loss by valley: valley K (−22.6 ha over 29 lakes; 9 significant decliners). The "
+              "valley ledger is the view a ward-level reader needs, because it converts a lake-by-lake result "
+              "into the administrative unit that actually holds a budget.")
+    table(doc, "4.2", "Largest net decline and largest net gain by valley (first window)",
+          ["Valley", "Lakes", "Decline", "Increase", "Net change (ha)"],
+          [[r.group, int(r.n_lakes), int(r.n_decline), int(r.n_increase), f"{r.net_change_ha:+.1f}"]
+           for r in valleys.sort_values("net_change_ha").head(3).itertuples()]
+          + [[r.group, int(r.n_lakes), int(r.n_decline), int(r.n_increase), f"{r.net_change_ha:+.1f}"]
+             for r in valleys.sort_values("net_change_ha").tail(3).iloc[::-1].itertuples()],
+          widths=[1.0, 0.8, 0.8, 0.9, 1.3], size=10)
+    figure(doc, FIG / "07_state_changes.png", "4.16", "State changes: lakes moving between water, seasonal "
+                                                     "water and dry states.", width=5.9)
+    heading(doc, "4.14 Drivers and Their Evidence", 14)
+    body(doc, "The published literature on Bengaluru attributes lake loss mainly to encroachment on lake beds "
+              "and storm-water drains, sewage inflow, and the loss of catchment and connecting channels. "
+              "Those are survey results from other studies, not measures of this dataset. This project tests "
+              "associations between candidate drivers and observed change, and reports them as associations "
+              "only: a correlation between, say, built-up share around a lake and its decline is consistent "
+              "with encroachment but does not demonstrate it.")
+    figure(doc, FIG / "13_driver_associations.png", "4.17", "Associations between candidate drivers and "
+                                                            "observed water change; associations are not "
+                                                            "causes.", width=5.5)
+    heading(doc, "4.15 Robustness to Analysis Choices", 14)
+    body(doc, "Across 8 analysis variants the number of significant decliners ranges from 15 to 26, "
+              "significant gainers from 9 to 24, and persistent-loss lakes from 2 to 14. The counts move with "
+              "the specification, but declining lakes outnumber increasing lakes in every variant, and the "
+              "headline direction of the result survives every choice.")
+    table(doc, "4.3", "Sensitivity of the headline counts to the analysis variant",
           ["Variant", "Tested", "Decline", "Increase", "Persistent loss", "Net change (ha)"],
-          rows, widths=[2.6, 0.7, 0.8, 0.8, 1.2, 1.3], size=9)
-    figure(doc, FIG / "16_sensitivity_matrix.png", "4.8", "Sensitivity matrix across eight analysis variants "
-                                                          "and three baseline windows.", width=5.6)
-    heading(doc, "4.1.8 Delivering the Evidence: API and Dashboard", 14)
-    body(doc, "The analysis is only useful if it can be inspected. The project therefore exposes the "
-              "products through a read-only API with endpoints for the summary, the lake list and filters, "
-              "per-lake detail and time series, the GeoJSON layer, the loss ledgers, change points, window "
-              "changes, sensitivity results and the yearly water overlays. A Vue dashboard consumes the API "
-              "and provides four views: a home page with the headline record and the map, an atlas with "
-              "filters by valley, custodian and direction, a ledger view of loss by valley and ward, and an "
-              "insights view that pairs each finding with its figure. Both services are containerised and "
-              "deployed on Render, and the dashboard loads the API from its public URL.")
-    figure(doc, FIG / "08_loss_ledger.png", "4.9", "Loss ledger by valley and custodian, as presented in the "
-                                                   "dashboard.", width=5.9)
-    heading(doc, "4.2 Discussion", 14)
-    body(doc, "Three conclusions follow from the analysis. First, the city-level story is real but fragile: "
-              "permanent water declined by roughly 28 per cent, yet the net area change flips sign between "
-              "windows, so the correct claim is about the trend across 34 years, not about a single "
-              "before-and-after pair. Second, the lake-level story is heterogeneous: a quarter of the tested "
-              "lakes are declining, a fifth are recovering, and the rest are stable or unmeasurable at 30 m. "
-              "Third, the persistent-loss list is small enough to act on, and it is stable enough that it "
-              "does not depend on the analyst's choices.")
-    body(doc, "The comparison with the published literature is consistent rather than contradictory. Studies "
-              "based on land-use mapping report an 79 per cent decline in water bodies over four decades; "
-              "this analysis, which measures water inside the surviving outlines rather than the number of "
-              "water bodies, finds a smaller but still significant loss in permanent water. The difference "
-              "is expected: lakes that disappeared entirely are outside the outline set, so the analysis "
-              "measures deterioration, not disappearance.")
+          [[r.variant.replace("_", " "), r.lakes_tested, r.sig_decline, r.sig_increase,
+            r.persistent_loss, f"{r.net_change_ha_window1:+.1f}"] for r in sensitivity.itertuples()],
+          widths=[2.6, 0.7, 0.8, 0.8, 1.2, 1.3], size=9)
+    heading(doc, "4.16 The Dashboard", 14)
+    body(doc, "The dashboard is the public face of the analysis. It is a Vue 3 application served from "
+              "lakewatch-frontend.onrender.com, reading the FastAPI service at lakewatch-api.onrender.com. "
+              "The screenshots below are taken from the deployed site on 1 December 2026.")
+    figure(doc, DOCS / "report_figures" / "web_home.jpg", "4.18", "Home page: the city-wide map, the "
+                                                                 "losing/gaining split and the tested-lake "
+                                                                 "count, read from the live API.", width=6.1)
+    figure(doc, DOCS / "report_figures" / "web_ledger.png", "4.19", "Ledger view: hectares gained and lost "
+                                                                   "by valley, custodian and ward, with the "
+                                                                   "significant decliner and gainer counts.", width=6.1)
+    figure(doc, DOCS / "report_figures" / "web_insights.png", "4.20", "Insights view: the same findings "
+                                                                      "presented in the project's own words, "
+                                                                      "each with its chart.", width=6.1)
+    table(doc, "4.4", "Dashboard views and the evidence each exposes",
+          ["View", "What it shows", "Question it answers"],
+          [["Home", "City-wide map, losing/gaining split, tested-lake count, animated 1988→2021 record",
+            "How is the city doing overall?"],
+           ["Atlas", "Every lake with filters by direction, slope, search and year",
+            "What is happening at this lake?"],
+           ["Ledger", "Net hectares by valley, custodian and ward, with decliner/gainer counts",
+            "Which administrative unit is losing most?"],
+           ["Insights", "Each computed finding with its figure",
+            "What does the evidence actually say?"],
+           ["API", "Summary, lakes, detail, series, GeoJSON, ledgers, change points, sensitivity, overlays",
+            "Can another system reuse the evidence?"]],
+          widths=[0.9, 3.2, 2.2], size=9)
+    heading(doc, "4.17 Discussion", 14)
+    body(doc, "Three conclusions follow. First, the city-level story holds but is fragile: permanent water fell "
+              "by about 28 per cent, yet the net area change flips sign between windows, so the defensible "
+              "claim is about the 34-year trend, not about one before-and-after pair. Second, the lake-level "
+              "story is heterogeneous: a quarter of the tested lakes decline, a fifth recover, and the rest "
+              "are stable or unmeasurable at 30 m. Third, the persistent-loss list is short and stable, which "
+              "is what makes it usable for decisions.")
+    body(doc, "The comparison with published work is consistent rather than contradictory. Land-use studies "
+              "report about a 79 per cent loss of water bodies over four decades; this analysis measures "
+              "water inside the surviving outlines, so it captures deterioration rather than disappearance, "
+              "and it finds a smaller but still significant loss. Lakes that vanished entirely are outside "
+              "the outline set, which is a limit of the method as much as a finding about the city.")
 
     # ---- chapter 5
     chapter(doc, 5, "Conclusion")
